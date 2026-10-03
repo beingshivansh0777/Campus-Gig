@@ -43,6 +43,52 @@ export const useAdminRegister = () => {
   });
 };
 
+
+// Admin Password
+
+export const useAdminSendForgotPasswordOTP = () => {
+  return useMutation({
+    mutationFn: adminApi.sendForgotPasswordOTP,
+
+    onSuccess: () => {
+      toast.success("OTP sent to your email.");
+    },
+
+    onError: (error) => {
+      toast.error(getErrorMessage(error));
+    },
+  });
+};
+
+export const useAdminForgotPassword = () => {
+  return useMutation({
+    mutationFn: adminApi.forgotPassword,
+
+    onSuccess: () => {
+      toast.success("Password reset successfully.");
+    },
+
+    onError: (error) => {
+      toast.error(getErrorMessage(error));
+    },
+  });
+};
+
+export const useAdminResetPassword = () => {
+  return useMutation({
+    mutationFn: adminApi.resetPassword,
+
+    onSuccess: () => {
+      toast.success("Password updated successfully.");
+    },
+
+    onError: (error) => {
+      toast.error(getErrorMessage(error));
+    },
+  });
+};
+
+
 // Admin Access
 
 export const useAdminAdmins = (params = {}, enabled = true) => {

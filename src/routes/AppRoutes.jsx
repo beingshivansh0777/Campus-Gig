@@ -35,9 +35,11 @@ import GetSupportPage from "../pages/GetSupportPage";
 // Admin
 
 import AdminProtectedRoute from "./AdminProtectedRoutes";
+import AdminProfilePage from "../pages/admin/AdminProfilePage";
 import AdminLayout from "../features/admin/components/AdminLayout";
 import AdminLoginPage from "../pages/admin/AdminLoginPage";
 import AdminRegisterPage from "../pages/admin/AdminRegisterPage";
+import AdminForgotPasswordPage from "../pages/admin/AdminForgotPasswordPage";
 import AdminDashboardPage from "../pages/admin/AdminDashboardPage";
 import AdminClientsPage from "../pages/admin/AdminClientsPage";
 import AdminClientDetailPage from "../pages/admin/AdminClientDetailPage";
@@ -58,15 +60,16 @@ function AppRoutes() {
     <Routes>
       {/* Auth pages — no Navbar, use their own split-screen AuthLayout internally */}
       <Route path="/login" element={<LoginPage />} />
-
       <Route path="/signup" element={<SignupPage />} />
-
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
       {/* Admin auth pages */}
       <Route path="/admin/login" element={<AdminLoginPage />} />
-
       <Route path="/admin/register" element={<AdminRegisterPage />} />
+      <Route
+        path="/admin/forgot-password"
+        element={<AdminForgotPasswordPage />}
+      />
 
       {/* Admin panel — completely separate from the regular AppLayout */}
       <Route element={<AdminProtectedRoute />}>
@@ -117,7 +120,9 @@ function AppRoutes() {
 
           {/* Admin Access */}
           <Route path="/admin/access" element={<AdminAccessPage />} />
+          <Route path="/admin/profile" element={<AdminProfilePage />} />
         </Route>
+
       </Route>
 
       {/* Everything else — wrapped in AppLayout (Navbar + content) */}

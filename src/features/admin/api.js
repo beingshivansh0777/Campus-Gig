@@ -10,6 +10,25 @@ export const adminApi = {
   // Login
   login: (payload) => adminAxiosInstance.post(ENDPOINTS.admin.login, payload),
 
+  // Password
+
+  resetPassword: (payload) =>
+    adminAxiosInstance.patch(ENDPOINTS.admin.resetPassword, payload),
+
+  sendForgotPasswordOTP: (email) =>
+    adminAxiosInstance.get(ENDPOINTS.admin.forgotPassword, {
+      params: { email },
+    }),
+
+  forgotPassword: ({ email, otp, newPassword }) =>
+    adminAxiosInstance.patch(ENDPOINTS.admin.forgotPassword, null, {
+      params: {
+        email,
+        otp,
+        newPassword,
+      },
+    }),
+
   // Send Mail
   sendMail: (payload) => adminAxiosInstance.post(ENDPOINTS.admin.mail, payload),
 
@@ -31,7 +50,7 @@ export const adminApi = {
     adminAxiosInstance.get(ENDPOINTS.admin.report, {
       params: { id },
     }),
-    
+
   updateReport: (id, status) =>
     adminAxiosInstance.patch(ENDPOINTS.admin.updateReport(id), null, {
       params: {
