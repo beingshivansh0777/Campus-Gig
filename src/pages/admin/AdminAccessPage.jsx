@@ -6,43 +6,50 @@ import {
   Filter,
   Users,
   Eye,
+  Search,
 } from "lucide-react";
-
 import AdminTable from "../../features/admin/components/AdminTable";
-
 import {
   useAdminAccess,
   useAdminAdmins,
 } from "../../features/admin/hooks/useAdminAuth";
-
 import { useAdminAuthStore } from "../../features/admin/adminAuthStore";
+
 
 const FILTER_OPTIONS = [
   { label: "All Administrators", value: "" },
   { label: "Allowed", value: "ALLOWED" },
   { label: "Pending", value: "PENDING" },
   { label: "Denied", value: "DENIED" },
+  { label: "Blocked", value: "BLOCKED" },
 ];
 
 const STATUS_DOT = {
   ALLOWED: "bg-emerald-400",
   PENDING: "bg-amber-400",
   DENIED: "bg-red-400",
+  BLOCKED: "bg-orange-400",
 };
 
 const STATUS_STYLES = {
   ALLOWED:
     "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+
   PENDING:
     "bg-amber-500/10 text-amber-400 border-amber-500/20",
+
   DENIED:
     "bg-red-500/10 text-red-400 border-red-500/20",
+
+  BLOCKED:
+    "bg-orange-500/10 text-orange-400 border-orange-500/20",
 };
 
 const STATUS_LABELS = {
   ALLOWED: "Allowed",
   PENDING: "Pending",
   DENIED: "Denied",
+  BLOCKED: "Blocked",
 };
 
 const StatusBadge = ({ status }) => {
@@ -83,6 +90,7 @@ const StatusDropdown = ({
         <option value="PENDING">Pending</option>
         <option value="ALLOWED">Allowed</option>
         <option value="DENIED">Denied</option>
+        <option value="BLOCKED">Blocked</option>
       </select>
 
       <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-muted">
@@ -93,37 +101,64 @@ const StatusDropdown = ({
 };
 
 const AdminControls = ({
-  filter,
-  onFilterChange,
+  statusFilter,
+  keyword,
+  onStatusFilterChange,
+  onKeywordChange,
   resultCount,
 }) => {
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex items-center gap-2">
-        <Filter size={16} className="text-muted" />
+    <div className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        {/* Status Filter */}
+        <div className="flex items-center gap-2">
+          <Filter size={16} className="shrink-0 text-muted" />
 
-        <select
-          value={filter}
-          onChange={(e) => onFilterChange(e.target.value)}
-          className="rounded-lg border border-border bg-background px-3 py-2 text-sm font-body text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
-        >
-          {FILTER_OPTIONS.map((option) => (
-            <option
-              key={option.value}
-              value={option.value}
-            >
-              {option.label}
-            </option>
-          ))}
-        </select>
+          <select
+            value={statusFilter}
+            onChange={(e) =>
+              onStatusFilterChange(e.target.value)
+            }
+            className="rounded-lg border border-border bg-background px-3 py-2 text-sm font-body text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+          >
+            {FILTER_OPTIONS.map((option) => (
+              <option
+                key={option.value}
+                value={option.value}
+              >
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* Keyword Search */}
+        <div className="relative w-full sm:w-72">
+          <Search
+            size={16}
+            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted"
+          />
+
+          <input
+            type="text"
+            value={keyword}
+            onChange={(e) =>
+              onKeywordChange(e.target.value)
+            }
+            placeholder="Search administrators..."
+            className="w-full rounded-lg border border-border bg-background py-2 pl-9 pr-3 text-sm font-body text-ink outline-none transition placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/20"
+          />
+        </div>
       </div>
 
       {typeof resultCount === "number" && (
-        <span className="text-xs font-medium text-muted">
-          {resultCount}{" "}
-          {resultCount === 1 ? "result" : "results"} on this
-          page
-        </span>
+        <div className="flex justify-end">
+          <span className="text-xs font-medium text-muted">
+            {resultCount}{" "}
+            {resultCount === 1 ? "result" : "results"} on this
+            page
+          </span>
+        </div>
       )}
     </div>
   );
@@ -198,7 +233,8 @@ const AdminAccessPage = () => {
 
   const { email } = useAdminAuthStore();
 
-  const mainAdminEmail = import.meta.env.VITE_MAIN_ADMIN_EMAIL;
+  const mainAdminEmail =
+    import.meta.env.VITE_MAIN_ADMIN_EMAIL;
 
   const isMainAdmin =
     email && mainAdminEmail
@@ -206,7 +242,8 @@ const AdminAccessPage = () => {
         mainAdminEmail.toLowerCase()
       : false;
 
-  const [filter, setFilter] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
+  const [keyword, setKeyword] = useState("");
   const [page, setPage] = useState(1);
 
   const pageSize = 10;
@@ -219,7 +256,8 @@ const AdminAccessPage = () => {
     {
       page,
       size: pageSize,
-      keyword: filter,
+      status: statusFilter,
+      keyword: keyword.trim(),
     },
     isMainAdmin,
   );
@@ -235,8 +273,13 @@ const AdminAccessPage = () => {
 
   const adminAccessMutation = useAdminAccess();
 
-  const handleFilterChange = (value) => {
-    setFilter(value);
+  const handleStatusFilterChange = (value) => {
+    setStatusFilter(value);
+    setPage(1);
+  };
+
+  const handleKeywordChange = (value) => {
+    setKeyword(value);
     setPage(1);
   };
 
@@ -335,7 +378,6 @@ const AdminAccessPage = () => {
     {
       key: "actions",
       label: "Actions",
-
       render: (admin) => (
         <div className="flex items-center gap-2">
           <button
@@ -400,8 +442,12 @@ const AdminAccessPage = () => {
 
         {/* Filters */}
         <AdminControls
-          filter={filter}
-          onFilterChange={handleFilterChange}
+          statusFilter={statusFilter}
+          keyword={keyword}
+          onStatusFilterChange={
+            handleStatusFilterChange
+          }
+          onKeywordChange={handleKeywordChange}
           resultCount={
             !isLoading ? admins.length : undefined
           }

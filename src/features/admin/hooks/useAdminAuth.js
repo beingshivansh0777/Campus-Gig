@@ -59,7 +59,6 @@ export const useAdminProfileById = (id, enabled = true) => {
   });
 };
 
-
 // Admin Password
 
 export const useAdminSendForgotPasswordOTP = () => {
@@ -105,7 +104,6 @@ export const useAdminResetPassword = () => {
 };
 
 // Admin Access
-
 export const useAdminAdmins = (params = {}, enabled = true) => {
   return useQuery({
     queryKey: ["adminAdmins", params],
@@ -117,6 +115,7 @@ export const useAdminAdmins = (params = {}, enabled = true) => {
           direction: params.direction ?? "DESC",
           field: params.field ?? "createdAt",
           ...(params.keyword ? { keyword: params.keyword } : {}),
+          ...(params.status ? { status: params.status } : {}),
         })
         .then((res) => res.data),
     enabled,
@@ -132,7 +131,9 @@ export const useAdminAccess = () => {
     onSuccess: (_, variables) => {
       if (variables.status === "ALLOWED") {
         toast.success("Admin approved successfully.");
-      } else {
+      } else if (variables.status === "BLOCKED") {
+        toast.success("Admin blocked successfully.");
+      } else if (variables.status === "DENIED") {
         toast.success("Admin access denied.");
       }
 
@@ -156,7 +157,6 @@ export const useAdminAccess = () => {
 };
 
 // Admin Reports
-
 export const useAdminReports = (params) =>
   useQuery({
     queryKey: ["adminReports", params],
@@ -174,7 +174,6 @@ export const useAdminReport = (id) =>
   });
 
 // Admin Jobs
-
 export const useAdminJobs = (params) =>
   useQuery({
     queryKey: ["adminJobs", params],
@@ -192,7 +191,6 @@ export const useAdminJob = (id) =>
   });
 
 // Admin Job Applications
-
 export const useAdminJobApplications = (params) =>
   useQuery({
     queryKey: ["adminJobApplications", params],
@@ -228,7 +226,6 @@ export const useAdminGig = (id) =>
   });
 
 // Admin Clients
-
 export const useAdminClients = (params) =>
   useQuery({
     queryKey: ["adminClients", params],
