@@ -60,10 +60,13 @@ function AdminLoginPage() {
           </Link>
         </div>
       </form>
-
       <p className="text-xs font-body text-faint text-center mt-4">
-        <Link to="/admin/register" className="hover:text-ink transition">
-          Register as admin
+        Don’t have an admin account?{" "}
+        <Link
+          to="/admin/register"
+          className="text-primary hover:underline transition"
+        >
+          Register here
         </Link>
       </p>
     </AdminAuthLayout>

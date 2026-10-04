@@ -14,6 +14,7 @@ import {
   UserCircle,
 } from "lucide-react";
 import { useAdminAuthStore } from "../adminAuthStore";
+import AdminFooter from "./AdminFooterPage";
 
 const NAV_ITEMS = [
   {
@@ -61,7 +62,6 @@ const NAV_ITEMS = [
     label: "Admin Access",
     icon: ShieldCheck,
   },
-  
 ];
 
 function AdminLayout() {
@@ -117,9 +117,13 @@ function AdminLayout() {
       <aside className="hidden md:flex w-56 bg-ink text-white flex-col shrink-0">
         {/* Logo */}
         <div className="p-5 border-b border-white/10">
-          <span className="font-display font-bold text-lg">Campus-Gig</span>
+          <span className="font-display font-bold text-lg">
+            Campus-Gig
+          </span>
 
-          <p className="text-xs text-white/40 mt-0.5">Admin Panel</p>
+          <p className="text-xs text-white/40 mt-0.5">
+            Admin Panel
+          </p>
         </div>
 
         {/* Navigation */}
@@ -137,10 +141,13 @@ function AdminLayout() {
         </button>
       </aside>
 
+      {/* Main area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Mobile top bar */}
         <div className="md:hidden flex items-center justify-between px-4 h-14 bg-ink text-white shrink-0">
-          <span className="font-display font-bold text-base">Campus-Gig</span>
+          <span className="font-display font-bold text-base">
+            Campus-Gig
+          </span>
 
           <button
             onClick={() => setDrawerOpen(true)}
@@ -155,6 +162,9 @@ function AdminLayout() {
         <main className="flex-1 p-4 md:p-8 overflow-x-hidden">
           <Outlet />
         </main>
+
+        {/* Admin Footer */}
+        <AdminFooter />
       </div>
 
       {/* Mobile drawer overlay */}
@@ -178,9 +188,13 @@ function AdminLayout() {
         {/* Drawer header */}
         <div className="flex items-center justify-between px-4 h-14 border-b border-white/10 shrink-0">
           <div>
-            <span className="font-display font-bold text-base">Campus-Gig</span>
+            <span className="font-display font-bold text-base">
+              Campus-Gig
+            </span>
 
-            <p className="text-xs text-white/40">Admin Panel</p>
+            <p className="text-xs text-white/40">
+              Admin Panel
+            </p>
           </div>
 
           <button
