@@ -10,6 +10,10 @@ export const adminApi = {
   // Login
   login: (payload) => adminAxiosInstance.post(ENDPOINTS.admin.login, payload),
 
+  // Profile
+  profile: () => adminAxiosInstance.get(ENDPOINTS.admin.profile),
+  profileById: (id) => adminAxiosInstance.get(ENDPOINTS.admin.profileById(id)),
+
   // Password
 
   resetPassword: (payload) =>

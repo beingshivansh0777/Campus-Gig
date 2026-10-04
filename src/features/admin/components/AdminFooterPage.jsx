@@ -85,9 +85,7 @@ function AdminFooter() {
           <p className="text-xs font-body text-faint">
             © {new Date().getFullYear()} Campus-GIG. All rights reserved.
           </p>
-          <p className="text-xs font-body text-faint">
-            Built for students, by students.
-          </p>
+         
         </div>
       </div>
     </footer>

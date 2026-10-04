@@ -82,6 +82,8 @@ export const ENDPOINTS = {
 
   admin: {
     register: "/admin/register",
+    profile: "/admin/profile",
+    profileById: (id) => `/admin/profile/${id}`,
     login: "/admin/login",
     resetPassword: "/admin/reset-password",
     forgotPassword: "/admin/forgot-password",

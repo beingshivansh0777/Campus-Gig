@@ -1,19 +1,20 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
-  Check,
   ShieldCheck,
-  X,
-  Mail,
-  Phone,
   CalendarDays,
   Filter,
   Users,
+  Eye,
 } from "lucide-react";
+
 import AdminTable from "../../features/admin/components/AdminTable";
+
 import {
   useAdminAccess,
   useAdminAdmins,
 } from "../../features/admin/hooks/useAdminAuth";
+
 import { useAdminAuthStore } from "../../features/admin/adminAuthStore";
 
 const FILTER_OPTIONS = [
@@ -29,23 +30,27 @@ const STATUS_DOT = {
   DENIED: "bg-red-400",
 };
 
+const STATUS_STYLES = {
+  ALLOWED:
+    "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+  PENDING:
+    "bg-amber-500/10 text-amber-400 border-amber-500/20",
+  DENIED:
+    "bg-red-500/10 text-red-400 border-red-500/20",
+};
+
+const STATUS_LABELS = {
+  ALLOWED: "Allowed",
+  PENDING: "Pending",
+  DENIED: "Denied",
+};
+
 const StatusBadge = ({ status }) => {
-  const styles = {
-    ALLOWED: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
-    PENDING: "bg-amber-500/10 text-amber-400 border-amber-500/20",
-    DENIED: "bg-red-500/10 text-red-400 border-red-500/20",
-  };
-
-  const labels = {
-    ALLOWED: "Allowed",
-    PENDING: "Pending",
-    DENIED: "Denied",
-  };
-
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${
-        styles[status] || "bg-border/40 text-muted border-border"
+        STATUS_STYLES[status] ||
+        "border-border bg-border/40 text-muted"
       }`}
     >
       <span
@@ -54,12 +59,44 @@ const StatusBadge = ({ status }) => {
         }`}
       />
 
-      {labels[status] || status || "UNKNOWN"}
+      {STATUS_LABELS[status] || status || "Unknown"}
     </span>
   );
 };
 
-const AdminControls = ({ filter, onFilterChange, resultCount }) => {
+const StatusDropdown = ({
+  status,
+  onChange,
+  disabled,
+}) => {
+  return (
+    <div className="relative inline-flex">
+      <select
+        value={status}
+        disabled={disabled}
+        onChange={(e) => onChange(e.target.value)}
+        className={`cursor-pointer appearance-none rounded-lg border bg-background py-1.5 pl-3 pr-8 text-xs font-medium outline-none transition focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50 ${
+          STATUS_STYLES[status] ||
+          "border-border text-muted"
+        }`}
+      >
+        <option value="PENDING">Pending</option>
+        <option value="ALLOWED">Allowed</option>
+        <option value="DENIED">Denied</option>
+      </select>
+
+      <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-muted">
+        ▼
+      </span>
+    </div>
+  );
+};
+
+const AdminControls = ({
+  filter,
+  onFilterChange,
+  resultCount,
+}) => {
   return (
     <div className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center gap-2">
@@ -71,7 +108,10 @@ const AdminControls = ({ filter, onFilterChange, resultCount }) => {
           className="rounded-lg border border-border bg-background px-3 py-2 text-sm font-body text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         >
           {FILTER_OPTIONS.map((option) => (
-            <option key={option.value} value={option.value}>
+            <option
+              key={option.value}
+              value={option.value}
+            >
               {option.label}
             </option>
           ))}
@@ -80,20 +120,29 @@ const AdminControls = ({ filter, onFilterChange, resultCount }) => {
 
       {typeof resultCount === "number" && (
         <span className="text-xs font-medium text-muted">
-          {resultCount} {resultCount === 1 ? "result" : "results"} on this page
+          {resultCount}{" "}
+          {resultCount === 1 ? "result" : "results"} on this
+          page
         </span>
       )}
     </div>
   );
 };
 
-const AdminMobileCard = ({ admin, onApprove, onDeny, isUpdating }) => {
+const AdminMobileCard = ({
+  admin,
+  serialNumber,
+  onStatusChange,
+  onViewProfile,
+  isUpdating,
+}) => {
   return (
     <div className="rounded-xl border border-border bg-surface p-4 transition hover:border-primary/30">
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
+          {/* Serial Number */}
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
-            {admin.fullName?.charAt(0)?.toUpperCase() || "A"}
+            {serialNumber}
           </div>
 
           <div className="min-w-0">
@@ -101,67 +150,60 @@ const AdminMobileCard = ({ admin, onApprove, onDeny, isUpdating }) => {
               {admin.fullName || "Unnamed Admin"}
             </h3>
 
-            <p className="truncate text-xs text-muted">
-              {admin.email || "No email"}
-            </p>
+            <div className="mt-1">
+              <StatusBadge status={admin.accessStatus} />
+            </div>
           </div>
         </div>
-
-        <StatusBadge status={admin.accessStatus} />
       </div>
 
-      <div className="mt-4 space-y-2.5 border-t border-border pt-3">
-        <div className="flex items-center gap-2 text-sm text-muted">
-          <Phone size={15} className="shrink-0" />
-          <span>{admin.contactNumber || "No contact number"}</span>
-        </div>
+      {/* Created On */}
+      <div className="mt-4 flex items-center gap-2 border-t border-border pt-3 text-sm text-muted">
+        <CalendarDays size={15} />
 
-        <div className="flex items-center gap-2 text-sm text-muted">
-          <CalendarDays size={15} className="shrink-0" />
-
-          <span>
-            {admin.createdAt
-              ? new Date(admin.createdAt).toLocaleDateString()
-              : "N/A"}
-          </span>
-        </div>
+        <span>
+          {admin.createdAt
+            ? new Date(
+                admin.createdAt,
+              ).toLocaleDateString()
+            : "N/A"}
+        </span>
       </div>
 
-      {admin.accessStatus === "PENDING" && (
-        <div className="mt-4 flex gap-2">
-          <button
-            type="button"
-            onClick={() => onApprove(admin.id)}
-            disabled={isUpdating}
-            className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-emerald-500/10 px-3 py-2 text-sm font-medium text-emerald-400 transition hover:bg-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <Check size={16} />
-            Approve
-          </button>
+      {/* Actions */}
+      <div className="mt-4 flex items-center gap-2">
+        <button
+          type="button"
+          onClick={() => onViewProfile(admin.id)}
+          className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary/10 px-3 py-2 text-sm font-medium text-primary transition hover:bg-primary/20"
+        >
+          <Eye size={16} />
+          View Profile
+        </button>
 
-          <button
-            type="button"
-            onClick={() => onDeny(admin.id)}
-            disabled={isUpdating}
-            className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-red-500/10 px-3 py-2 text-sm font-medium text-red-400 transition hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <X size={16} />
-            Deny
-          </button>
-        </div>
-      )}
+        <StatusDropdown
+          status={admin.accessStatus}
+          onChange={(status) =>
+            onStatusChange(admin.id, status)
+          }
+          disabled={isUpdating}
+        />
+      </div>
     </div>
   );
 };
 
 const AdminAccessPage = () => {
+  const navigate = useNavigate();
+
   const { email } = useAdminAuthStore();
 
   const mainAdminEmail = import.meta.env.VITE_MAIN_ADMIN_EMAIL;
 
   const isMainAdmin =
     email && mainAdminEmail
-      ? email.toLowerCase() === mainAdminEmail.toLowerCase()
+      ? email.toLowerCase() ===
+        mainAdminEmail.toLowerCase()
       : false;
 
   const [filter, setFilter] = useState("");
@@ -170,7 +212,7 @@ const AdminAccessPage = () => {
   const pageSize = 10;
 
   const {
-    data: admins = [],
+    data: allAdmins = [],
     isLoading,
     isError,
   } = useAdminAdmins(
@@ -182,6 +224,15 @@ const AdminAccessPage = () => {
     isMainAdmin,
   );
 
+  /*
+   * Main Admin should not appear in the Admin Access list.
+   */
+  const admins = allAdmins.filter(
+    (admin) =>
+      admin.email?.toLowerCase() !==
+      email?.toLowerCase(),
+  );
+
   const adminAccessMutation = useAdminAccess();
 
   const handleFilterChange = (value) => {
@@ -189,22 +240,19 @@ const AdminAccessPage = () => {
     setPage(1);
   };
 
-  const handleApprove = (id) => {
+  const handleStatusChange = (id, status) => {
     adminAccessMutation.mutate({
       id,
-      status: "ALLOWED",
+      status,
     });
   };
 
-  const handleDeny = (id) => {
-    adminAccessMutation.mutate({
-      id,
-      status: "DENIED",
-    });
+  const handleViewProfile = (id) => {
+    navigate(`/admin/profile/${id}`);
   };
 
   const canGoPrevious = page > 1;
-  const canGoNext = admins.length === pageSize;
+  const canGoNext = allAdmins.length === pageSize;
 
   const handlePrevious = () => {
     if (canGoPrevious) {
@@ -223,7 +271,10 @@ const AdminAccessPage = () => {
       <div className="flex min-h-[60vh] items-center justify-center">
         <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-8 text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-red-500/10">
-            <ShieldCheck size={28} className="text-red-400" />
+            <ShieldCheck
+              size={28}
+              className="text-red-400"
+            />
           </div>
 
           <h2 className="mt-4 text-lg font-semibold text-ink">
@@ -231,7 +282,8 @@ const AdminAccessPage = () => {
           </h2>
 
           <p className="mt-2 text-sm leading-6 text-muted">
-            Only the Main Administrator can manage administrator access.
+            Only the Main Administrator can manage
+            administrator access.
           </p>
         </div>
       </div>
@@ -240,42 +292,32 @@ const AdminAccessPage = () => {
 
   const columns = [
     {
+      key: "serialNumber",
+      label: "S.No.",
+      render: (_, index) => (
+        <span className="text-sm font-medium text-muted">
+          {(page - 1) * pageSize + index + 1}
+        </span>
+      ),
+    },
+
+    {
       key: "admin",
-      label: "Admin",
+      label: "Name",
       render: (admin) => (
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
-            {admin.fullName?.charAt(0)?.toUpperCase() || "A"}
-          </div>
-
-          <div className="min-w-0">
-            <p className="truncate font-medium text-ink">
-              {admin.fullName || "Unnamed Admin"}
-            </p>
-
-            <p className="truncate text-xs text-muted">
-              {admin.email || "No email"}
-            </p>
-          </div>
+          <span className="font-medium text-ink">
+            {admin.fullName || "Unnamed Admin"}
+          </span>
         </div>
       ),
     },
 
     {
-      key: "contact",
-      label: "Contact",
+      key: "status",
+      label: "Status",
       render: (admin) => (
-        <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs text-muted">
-            <Mail size={13} />
-            <span>{admin.email || "N/A"}</span>
-          </div>
-
-          <div className="flex items-center gap-2 text-xs text-muted">
-            <Phone size={13} />
-            <span>{admin.contactNumber || "N/A"}</span>
-          </div>
-        </div>
+        <StatusBadge status={admin.accessStatus} />
       ),
     },
 
@@ -284,100 +326,98 @@ const AdminAccessPage = () => {
       label: "Created On",
       render: (admin) =>
         admin.createdAt
-          ? new Date(admin.createdAt).toLocaleDateString()
+          ? new Date(
+              admin.createdAt,
+            ).toLocaleDateString()
           : "N/A",
-    },
-
-    {
-      key: "status",
-      label: "Status",
-      render: (admin) => <StatusBadge status={admin.accessStatus} />,
     },
 
     {
       key: "actions",
       label: "Actions",
-      render: (admin) =>
-        admin.accessStatus === "PENDING" ? (
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                handleApprove(admin.id);
-              }}
-              disabled={adminAccessMutation.isPending}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-400 transition hover:bg-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <Check size={14} />
-              Approve
-            </button>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                handleDeny(admin.id);
-              }}
-              disabled={adminAccessMutation.isPending}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-red-500/10 px-3 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <X size={14} />
-              Deny
-            </button>
-          </div>
-        ) : (
-          <span
-            className={`inline-flex items-center rounded-lg border px-3 py-1.5 text-xs font-medium ${
-              admin.accessStatus === "ALLOWED"
-                ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-400"
-                : "border-red-500/20 bg-red-500/10 text-red-400"
-            }`}
+      render: (admin) => (
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleViewProfile(admin.id);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary transition hover:bg-primary/20"
           >
-            {admin.accessStatus === "ALLOWED" ? "ACTIVE" : "INACTIVE"}
-          </span>
-        ),
+            <Eye size={14} />
+            View Profile
+          </button>
+
+          <StatusDropdown
+            status={admin.accessStatus}
+            onChange={(status) =>
+              handleStatusChange(admin.id, status)
+            }
+            disabled={adminAccessMutation.isPending}
+          />
+        </div>
+      ),
     },
   ];
 
   return (
     <div className="flex min-h-full flex-col">
       <div className="flex-1 space-y-6 pb-20">
+        {/* Header */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10">
-                <ShieldCheck size={18} className="text-primary" />
+                <ShieldCheck
+                  size={18}
+                  className="text-primary"
+                />
               </span>
 
-              <h1 className="text-2xl font-semibold text-ink">Admin Access</h1>
+              <h1 className="text-2xl font-semibold text-ink">
+                Admin Access
+              </h1>
             </div>
 
             <p className="mt-1.5 text-sm text-muted">
-              Manage administrator access and approval requests.
+              Manage administrator access and permissions.
             </p>
           </div>
 
           <div className="flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2">
-            <Users size={16} className="text-primary" />
-            <span className="text-sm font-medium text-ink">Administrators</span>
+            <Users
+              size={16}
+              className="text-primary"
+            />
+
+            <span className="text-sm font-medium text-ink">
+              Administrators
+            </span>
           </div>
         </div>
 
+        {/* Filters */}
         <AdminControls
           filter={filter}
           onFilterChange={handleFilterChange}
-          resultCount={!isLoading ? admins.length : undefined}
+          resultCount={
+            !isLoading ? admins.length : undefined
+          }
         />
 
+        {/* Error */}
         {isError && (
           <div className="rounded-xl border border-red-500/20 bg-red-500/10 p-4">
             <p className="text-sm text-red-400">
-              Failed to load administrators. Please try again.
+              Failed to load administrators. Please try
+              again.
             </p>
           </div>
         )}
 
+        {/* Desktop Table */}
         <div className="hidden md:block">
           <AdminTable
             columns={columns}
@@ -387,42 +427,53 @@ const AdminAccessPage = () => {
           />
         </div>
 
+        {/* Mobile Cards */}
         <div className="space-y-3 md:hidden">
           {isLoading ? (
             [1, 2, 3].map((item) => (
               <div
                 key={item}
-                className="h-44 animate-pulse rounded-xl bg-border/30"
+                className="h-36 animate-pulse rounded-xl bg-border/30"
               />
             ))
           ) : admins.length === 0 ? (
             <div className="rounded-xl border border-border bg-surface p-10 text-center">
-              <p className="text-sm text-muted">No administrators found.</p>
+              <p className="text-sm text-muted">
+                No administrators found.
+              </p>
             </div>
           ) : (
-            admins.map((admin) => (
+            admins.map((admin, index) => (
               <AdminMobileCard
                 key={admin.id}
                 admin={admin}
-                onApprove={handleApprove}
-                onDeny={handleDeny}
-                isUpdating={adminAccessMutation.isPending}
+                serialNumber={
+                  (page - 1) * pageSize + index + 1
+                }
+                onStatusChange={handleStatusChange}
+                onViewProfile={handleViewProfile}
+                isUpdating={
+                  adminAccessMutation.isPending
+                }
               />
             ))
           )}
         </div>
       </div>
 
+      {/* Pagination */}
       {!isLoading && admins.length > 0 && (
-        <div className="flex items-center justify-between mt-5">
-          <p className="text-sm text-muted font-body">Page {page}</p>
+        <div className="mt-5 flex items-center justify-between">
+          <p className="text-sm font-body text-muted">
+            Page {page}
+          </p>
 
           <div className="flex gap-2">
             <button
               type="button"
               disabled={!canGoPrevious}
               onClick={handlePrevious}
-              className="px-4 py-2 border border-border rounded-lg bg-surface text-sm font-body text-ink hover:bg-background disabled:opacity-40 disabled:cursor-not-allowed transition"
+              className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-body text-ink transition hover:bg-background disabled:cursor-not-allowed disabled:opacity-40"
             >
               Previous
             </button>
@@ -431,7 +482,7 @@ const AdminAccessPage = () => {
               type="button"
               disabled={!canGoNext}
               onClick={handleNext}
-              className="px-4 py-2 border border-border rounded-lg bg-surface text-sm font-body text-ink hover:bg-background disabled:opacity-40 disabled:cursor-not-allowed transition"
+              className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-body text-ink transition hover:bg-background disabled:cursor-not-allowed disabled:opacity-40"
             >
               Next
             </button>

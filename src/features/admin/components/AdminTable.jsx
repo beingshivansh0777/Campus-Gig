@@ -38,7 +38,7 @@ function AdminTable({ columns, data, isLoading, onRowClick, emptyMessage = 'No r
             >
               {columns.map((col) => (
                 <td key={col.key} className="px-4 py-3 text-ink whitespace-nowrap">
-                  {col.render ? col.render(row) : row[col.key]}
+                  {col.render ? col.render(row, i) : row[col.key]}
                 </td>
               ))}
             </tr>

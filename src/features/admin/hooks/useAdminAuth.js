@@ -43,6 +43,22 @@ export const useAdminRegister = () => {
   });
 };
 
+// Admin Profile
+export const useAdminProfile = () => {
+  return useQuery({
+    queryKey: ["adminProfile"],
+    queryFn: () => adminApi.profile().then((res) => res.data),
+  });
+};
+
+export const useAdminProfileById = (id, enabled = true) => {
+  return useQuery({
+    queryKey: ["adminProfile", id],
+    queryFn: () => adminApi.profileById(id).then((res) => res.data),
+    enabled: !!id && enabled,
+  });
+};
+
 
 // Admin Password
 
@@ -87,7 +103,6 @@ export const useAdminResetPassword = () => {
     },
   });
 };
-
 
 // Admin Access
 

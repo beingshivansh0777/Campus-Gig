@@ -9,6 +9,7 @@ import AdminRegisterPage from "../pages/admin/AdminRegisterPage";
 import AdminForgotPasswordPage from "../pages/admin/AdminForgotPasswordPage";
 
 import AdminProfilePage from "../pages/admin/AdminProfilePage";
+import AdminProfileDetailPage from "../pages/admin/AdminProfileDetailPage";
 import AdminDashboardPage from "../pages/admin/AdminDashboardPage";
 
 import AdminClientsPage from "../pages/admin/AdminClientsPage";
@@ -49,45 +50,23 @@ export const adminRoutes = (
     {/* Protected Admin Routes */}
     <Route element={<AdminProtectedRoute />}>
       <Route element={<AdminLayout />}>
-        <Route
-          path="/admin/dashboard"
-          element={<AdminDashboardPage />}
-        />
+        <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
 
-        <Route
-          path="/admin/profile"
-          element={<AdminProfilePage />}
-        />
+        <Route path="/admin/profile" element={<AdminProfilePage />} />
+
+        <Route path="/admin/profile/:id" element={<AdminProfileDetailPage />} />
 
         {/* Clients */}
-        <Route
-          path="/admin/clients"
-          element={<AdminClientsPage />}
-        />
-        <Route
-          path="/admin/clients/:id"
-          element={<AdminClientDetailPage />}
-        />
+        <Route path="/admin/clients" element={<AdminClientsPage />} />
+        <Route path="/admin/clients/:id" element={<AdminClientDetailPage />} />
 
         {/* Gigs */}
-        <Route
-          path="/admin/gigs"
-          element={<AdminGigsPage />}
-        />
-        <Route
-          path="/admin/gigs/:id"
-          element={<AdminGigDetailPage />}
-        />
+        <Route path="/admin/gigs" element={<AdminGigsPage />} />
+        <Route path="/admin/gigs/:id" element={<AdminGigDetailPage />} />
 
         {/* Jobs */}
-        <Route
-          path="/admin/jobs"
-          element={<AdminJobsPage />}
-        />
-        <Route
-          path="/admin/jobs/:id"
-          element={<AdminJobDetailPage />}
-        />
+        <Route path="/admin/jobs" element={<AdminJobsPage />} />
+        <Route path="/admin/jobs/:id" element={<AdminJobDetailPage />} />
 
         {/* Job Applications */}
         <Route
@@ -100,14 +79,8 @@ export const adminRoutes = (
         />
 
         {/* Reports */}
-        <Route
-          path="/admin/reports"
-          element={<AdminReportsPage />}
-        />
-        <Route
-          path="/admin/reports/:id"
-          element={<AdminReportDetailPage />}
-        />
+        <Route path="/admin/reports" element={<AdminReportsPage />} />
+        <Route path="/admin/reports/:id" element={<AdminReportDetailPage />} />
 
         {/* Technical Support */}
         <Route
@@ -120,28 +93,13 @@ export const adminRoutes = (
         />
 
         {/* Admin Access */}
-        <Route
-          path="/admin/access"
-          element={<AdminAccessPage />}
-        />
+        <Route path="/admin/access" element={<AdminAccessPage />} />
 
         {/* Admin Support Pages */}
-        <Route
-          path="/admin/support"
-          element={<AdminSupportPage />}
-        />
-        <Route
-          path="/admin/privacy"
-          element={<AdminPrivacyPage />}
-        />
-        <Route
-          path="/admin/terms"
-          element={<AdminTermsPage />}
-        />
-        <Route
-          path="/admin/faqs"
-          element={<AdminFaqPage />}
-        />
+        <Route path="/admin/support" element={<AdminSupportPage />} />
+        <Route path="/admin/privacy" element={<AdminPrivacyPage />} />
+        <Route path="/admin/terms" element={<AdminTermsPage />} />
+        <Route path="/admin/faqs" element={<AdminFaqPage />} />
       </Route>
     </Route>
   </Fragment>

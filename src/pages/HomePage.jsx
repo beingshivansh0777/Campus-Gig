@@ -164,7 +164,7 @@ function HomePage() {
               <span className="absolute inline-flex h-full w-full rounded-full bg-white opacity-75 animate-ping" />
               <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white" />
             </span>
-            Built for students, by students
+            Campus-only talent network
           </span>
 
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-ink leading-[1.1] sm:leading-[1.05] tracking-tight mb-5 wrap-break-word">
