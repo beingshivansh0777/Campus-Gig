@@ -1,5 +1,7 @@
 import { useState } from "react";
+
 import { useNavigate } from "react-router-dom";
+
 import {
   ShieldCheck,
   CalendarDays,
@@ -8,13 +10,12 @@ import {
   Eye,
   Search,
 } from "lucide-react";
-import AdminTable from "../../features/admin/components/AdminTable";
-import {
-  useAdminAccess,
-  useAdminAdmins,
-} from "../../features/admin/hooks/useAdminAuth";
-import { useAdminAuthStore } from "../../features/admin/adminAuthStore";
 
+import AdminTable from "../../features/admin/components/AdminTable";
+
+import { useAdminAdmins } from "../../features/admin/hooks/useAdminAuth";
+
+import { useAdminAuthStore } from "../../features/admin/adminAuthStore";
 
 const FILTER_OPTIONS = [
   { label: "All Administrators", value: "" },
@@ -34,13 +35,10 @@ const STATUS_DOT = {
 const STATUS_STYLES = {
   ALLOWED:
     "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
-
   PENDING:
     "bg-amber-500/10 text-amber-400 border-amber-500/20",
-
   DENIED:
     "bg-red-500/10 text-red-400 border-red-500/20",
-
   BLOCKED:
     "bg-orange-500/10 text-orange-400 border-orange-500/20",
 };
@@ -68,35 +66,6 @@ const StatusBadge = ({ status }) => {
 
       {STATUS_LABELS[status] || status || "Unknown"}
     </span>
-  );
-};
-
-const StatusDropdown = ({
-  status,
-  onChange,
-  disabled,
-}) => {
-  return (
-    <div className="relative inline-flex">
-      <select
-        value={status}
-        disabled={disabled}
-        onChange={(e) => onChange(e.target.value)}
-        className={`cursor-pointer appearance-none rounded-lg border bg-background py-1.5 pl-3 pr-8 text-xs font-medium outline-none transition focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50 ${
-          STATUS_STYLES[status] ||
-          "border-border text-muted"
-        }`}
-      >
-        <option value="PENDING">Pending</option>
-        <option value="ALLOWED">Allowed</option>
-        <option value="DENIED">Denied</option>
-        <option value="BLOCKED">Blocked</option>
-      </select>
-
-      <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-muted">
-        ▼
-      </span>
-    </div>
   );
 };
 
@@ -167,9 +136,7 @@ const AdminControls = ({
 const AdminMobileCard = ({
   admin,
   serialNumber,
-  onStatusChange,
   onViewProfile,
-  isUpdating,
 }) => {
   return (
     <div className="rounded-xl border border-border bg-surface p-4 transition hover:border-primary/30">
@@ -215,14 +182,6 @@ const AdminMobileCard = ({
           <Eye size={16} />
           View Profile
         </button>
-
-        <StatusDropdown
-          status={admin.accessStatus}
-          onChange={(status) =>
-            onStatusChange(admin.id, status)
-          }
-          disabled={isUpdating}
-        />
       </div>
     </div>
   );
@@ -271,8 +230,6 @@ const AdminAccessPage = () => {
       email?.toLowerCase(),
   );
 
-  const adminAccessMutation = useAdminAccess();
-
   const handleStatusFilterChange = (value) => {
     setStatusFilter(value);
     setPage(1);
@@ -281,13 +238,6 @@ const AdminAccessPage = () => {
   const handleKeywordChange = (value) => {
     setKeyword(value);
     setPage(1);
-  };
-
-  const handleStatusChange = (id, status) => {
-    adminAccessMutation.mutate({
-      id,
-      status,
-    });
   };
 
   const handleViewProfile = (id) => {
@@ -391,14 +341,6 @@ const AdminAccessPage = () => {
             <Eye size={14} />
             View Profile
           </button>
-
-          <StatusDropdown
-            status={admin.accessStatus}
-            onChange={(status) =>
-              handleStatusChange(admin.id, status)
-            }
-            disabled={adminAccessMutation.isPending}
-          />
         </div>
       ),
     },
@@ -496,11 +438,7 @@ const AdminAccessPage = () => {
                 serialNumber={
                   (page - 1) * pageSize + index + 1
                 }
-                onStatusChange={handleStatusChange}
                 onViewProfile={handleViewProfile}
-                isUpdating={
-                  adminAccessMutation.isPending
-                }
               />
             ))
           )}

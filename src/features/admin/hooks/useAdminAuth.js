@@ -6,7 +6,6 @@ import { getErrorMessage } from "../../../lib/errorMessages";
 import toast from "react-hot-toast";
 
 // Admin Authentication
-
 export const useAdminLogin = () => {
   const navigate = useNavigate();
 
@@ -44,6 +43,7 @@ export const useAdminRegister = () => {
 };
 
 // Admin Profile
+
 export const useAdminProfile = () => {
   return useQuery({
     queryKey: ["adminProfile"],
@@ -60,7 +60,6 @@ export const useAdminProfileById = (id, enabled = true) => {
 };
 
 // Admin Password
-
 export const useAdminSendForgotPasswordOTP = () => {
   return useMutation({
     mutationFn: adminApi.sendForgotPasswordOTP,
@@ -107,6 +106,7 @@ export const useAdminResetPassword = () => {
 export const useAdminAdmins = (params = {}, enabled = true) => {
   return useQuery({
     queryKey: ["adminAdmins", params],
+
     queryFn: () =>
       adminApi
         .admins({
@@ -118,6 +118,7 @@ export const useAdminAdmins = (params = {}, enabled = true) => {
           ...(params.status ? { status: params.status } : {}),
         })
         .then((res) => res.data),
+
     enabled,
   });
 };
@@ -126,7 +127,8 @@ export const useAdminAccess = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, status }) => adminApi.adminAccess(id, status),
+    mutationFn: ({ id, status }) =>
+      adminApi.adminAccess(id, status),
 
     onSuccess: (_, variables) => {
       if (variables.status === "ALLOWED") {
@@ -148,6 +150,11 @@ export const useAdminAccess = () => {
       queryClient.invalidateQueries({
         queryKey: ["adminApprovedAdmins"],
       });
+
+      // Refresh the individual admin profile
+      queryClient.invalidateQueries({
+        queryKey: ["adminProfile", variables.id],
+      });
     },
 
     onError: (error) => {
@@ -157,19 +164,19 @@ export const useAdminAccess = () => {
 };
 
 // Admin Reports
+
 export const useAdminReports = (params) =>
   useQuery({
     queryKey: ["adminReports", params],
-
-    queryFn: () => adminApi.reports(params).then((res) => res.data),
+    queryFn: () =>
+      adminApi.reports(params).then((res) => res.data),
   });
 
 export const useAdminReport = (id) =>
   useQuery({
     queryKey: ["adminReport", id],
-
-    queryFn: () => adminApi.report(id).then((res) => res.data),
-
+    queryFn: () =>
+      adminApi.report(id).then((res) => res.data),
     enabled: !!id,
   });
 
@@ -177,16 +184,15 @@ export const useAdminReport = (id) =>
 export const useAdminJobs = (params) =>
   useQuery({
     queryKey: ["adminJobs", params],
-
-    queryFn: () => adminApi.jobs(params).then((res) => res.data),
+    queryFn: () =>
+      adminApi.jobs(params).then((res) => res.data),
   });
 
 export const useAdminJob = (id) =>
   useQuery({
     queryKey: ["adminJob", id],
-
-    queryFn: () => adminApi.job(id).then((res) => res.data),
-
+    queryFn: () =>
+      adminApi.job(id).then((res) => res.data),
     enabled: !!id,
   });
 
@@ -194,16 +200,19 @@ export const useAdminJob = (id) =>
 export const useAdminJobApplications = (params) =>
   useQuery({
     queryKey: ["adminJobApplications", params],
-
-    queryFn: () => adminApi.jobApplications(params).then((res) => res.data),
+    queryFn: () =>
+      adminApi
+        .jobApplications(params)
+        .then((res) => res.data),
   });
 
 export const useAdminJobApplication = (id) =>
   useQuery({
     queryKey: ["adminJobApplication", id],
-
-    queryFn: () => adminApi.jobApplication(id).then((res) => res.data),
-
+    queryFn: () =>
+      adminApi
+        .jobApplication(id)
+        .then((res) => res.data),
     enabled: !!id,
   });
 
@@ -212,16 +221,15 @@ export const useAdminJobApplication = (id) =>
 export const useAdminGigs = (params) =>
   useQuery({
     queryKey: ["adminGigs", params],
-
-    queryFn: () => adminApi.gigs(params).then((res) => res.data),
+    queryFn: () =>
+      adminApi.gigs(params).then((res) => res.data),
   });
 
 export const useAdminGig = (id) =>
   useQuery({
     queryKey: ["adminGig", id],
-
-    queryFn: () => adminApi.gig(id).then((res) => res.data),
-
+    queryFn: () =>
+      adminApi.gig(id).then((res) => res.data),
     enabled: !!id,
   });
 
@@ -229,16 +237,15 @@ export const useAdminGig = (id) =>
 export const useAdminClients = (params) =>
   useQuery({
     queryKey: ["adminClients", params],
-
-    queryFn: () => adminApi.clients(params).then((res) => res.data),
+    queryFn: () =>
+      adminApi.clients(params).then((res) => res.data),
   });
 
 export const useAdminClient = (id) =>
   useQuery({
     queryKey: ["adminClient", id],
-
-    queryFn: () => adminApi.client(id).then((res) => res.data),
-
+    queryFn: () =>
+      adminApi.client(id).then((res) => res.data),
     enabled: !!id,
   });
 
@@ -257,8 +264,8 @@ export const useAdminStats = (dateRange) => {
 
   return useQuery({
     queryKey: ["adminStats", range],
-
-    queryFn: () => adminApi.stats(range).then((res) => res.data),
+    queryFn: () =>
+      adminApi.stats(range).then((res) => res.data),
   });
 };
 
@@ -270,8 +277,8 @@ export const useAdminGrowthChart = (dateRange) => {
 
   return useQuery({
     queryKey: ["adminGrowthChart", range],
-
-    queryFn: () => adminApi.growthChart(range).then((res) => res.data),
+    queryFn: () =>
+      adminApi.growthChart(range).then((res) => res.data),
   });
 };
 
@@ -283,8 +290,8 @@ export const useAdminPopularJobs = (dateRange) => {
 
   return useQuery({
     queryKey: ["adminPopularJobs", range],
-
-    queryFn: () => adminApi.popularJobs(range).then((res) => res.data),
+    queryFn: () =>
+      adminApi.popularJobs(range).then((res) => res.data),
   });
 };
 
@@ -293,16 +300,19 @@ export const useAdminPopularJobs = (dateRange) => {
 export const useAdminTechnicalSupports = (params) =>
   useQuery({
     queryKey: ["adminTechnicalSupports", params],
-
-    queryFn: () => adminApi.technicalSupports(params).then((res) => res.data),
+    queryFn: () =>
+      adminApi
+        .technicalSupports(params)
+        .then((res) => res.data),
   });
 
 export const useAdminTechnicalSupport = (id) =>
   useQuery({
     queryKey: ["adminTechnicalSupport", id],
-
-    queryFn: () => adminApi.technicalSupport(id).then((res) => res.data),
-
+    queryFn: () =>
+      adminApi
+        .technicalSupport(id)
+        .then((res) => res.data),
     enabled: !!id,
   });
 
@@ -310,7 +320,8 @@ export const useUpdateTechnicalSupport = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, status }) => adminApi.updateTechnicalSupport(id, status),
+    mutationFn: ({ id, status }) =>
+      adminApi.updateTechnicalSupport(id, status),
 
     onSuccess: (_, variables) => {
       toast.success(`Issue marked as ${variables.status}`);
