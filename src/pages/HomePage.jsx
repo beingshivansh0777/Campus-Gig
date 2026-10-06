@@ -65,7 +65,7 @@ const stats = [
   },
   {
     label: 'Verified',
-    caption: 'student profiles',
+    caption: ' profiles',
     accent: 'from-[#EC4899] to-[#F472B6]',
   },
   {

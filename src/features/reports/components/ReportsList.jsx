@@ -66,16 +66,7 @@ function ReportsList({ reports, isLoading }) {
         )}
       </div>
 
-      <div>
-        <h3 className="font-body font-semibold text-sm text-ink mb-3">Reports About You</h3>
-        {received.length === 0 ? (
-          <p className="text-sm font-body text-faint">No reports received.</p>
-        ) : (
-          <div className="space-y-3">
-            {received.map((r) => <ReportCard key={r.id} report={r} />)}
-          </div>
-        )}
-      </div>
+  
     </div>
   );
 }
