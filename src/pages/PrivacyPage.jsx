@@ -442,8 +442,8 @@ function PrivacyPage() {
             <p className="mt-1">
               Support Email: <a href="mailto:campusgig01@gmail.com" className="text-red-500 hover:underline">campusgig01@gmail.com</a>
             </p>
-            <p className="mt-1">
-              Legal Entity: Campus-Gig
+           <p className="mt-1">
+              Legal Entity: <a className="text-red-500">[Campus-Gig]</a>
             </p>
           </div>
         </section>

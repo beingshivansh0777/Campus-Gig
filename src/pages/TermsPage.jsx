@@ -17,9 +17,9 @@ function TermsPage() {
           </h2>
 
           <p>
-            Welcome to Campus-GIG. These Terms of Service ("Terms") govern
-            your access to and use of the Campus-GIG website, applications,
-            services, and related features (collectively, the "Platform").
+            Welcome to Campus-GIG. These Terms of Service ("Terms") govern your
+            access to and use of the Campus-GIG website, applications, services,
+            and related features (collectively, the "Platform").
           </p>
 
           <p className="mt-3">
@@ -30,13 +30,11 @@ function TermsPage() {
           </p>
 
           <p className="mt-3">
-            By creating an account, accessing, or using Campus-GIG, you agree
-            to be bound by these Terms and our Privacy Policy. If you do not
-            agree with these Terms, you must not use the Platform.
+            By creating an account, accessing, or using Campus-GIG, you agree to
+            be bound by these Terms and our Privacy Policy. If you do not agree
+            with these Terms, you must not use the Platform.
           </p>
         </section>
-
-      
 
         {/* 2. Accounts */}
         <section>
@@ -52,8 +50,7 @@ function TermsPage() {
 
           <p className="mt-3">
             You are responsible for maintaining the confidentiality of your
-            login credentials and for activities performed through your
-            account.
+            login credentials and for activities performed through your account.
           </p>
 
           <p className="mt-3">
@@ -65,13 +62,9 @@ function TermsPage() {
 
         {/* 3. User Roles */}
         <section>
-          <h2 className="text-xl font-semibold text-ink mb-3">
-            3. User Roles
-          </h2>
+          <h2 className="text-xl font-semibold text-ink mb-3">3. User Roles</h2>
 
-          <h3 className="font-semibold text-ink mt-4 mb-2">
-            3.1 Clients
-          </h3>
+          <h3 className="font-semibold text-ink mt-4 mb-2">3.1 Clients</h3>
 
           <p>
             Clients may use Campus-GIG to discover services, communicate with
@@ -79,15 +72,13 @@ function TermsPage() {
             participate in applicable payment and completion processes.
           </p>
 
-          <h3 className="font-semibold text-ink mt-5 mb-2">
-            3.2 Giggers
-          </h3>
+          <h3 className="font-semibold text-ink mt-5 mb-2">3.2 Giggers</h3>
 
           <p>
-            Giggers may offer services, submit proposals or applications,
-            accept projects, communicate with clients, submit deliverables,
-            provide final reports, and receive payment subject to applicable
-            Platform policies.
+            Giggers may offer services, submit proposals or applications, accept
+            projects, communicate with clients, submit deliverables, provide
+            final reports, and receive payment subject to applicable Platform
+            policies.
           </p>
 
           <h3 className="font-semibold text-ink mt-5 mb-2">
@@ -95,10 +86,9 @@ function TermsPage() {
           </h3>
 
           <p>
-            Campus-GIG administrators may moderate content, investigate
-            reports, manage users, review disputes, enforce Platform rules,
-            and perform other administrative functions necessary to operate
-            the Platform.
+            Campus-GIG administrators may moderate content, investigate reports,
+            manage users, review disputes, enforce Platform rules, and perform
+            other administrative functions necessary to operate the Platform.
           </p>
         </section>
 
@@ -120,10 +110,10 @@ function TermsPage() {
           </p>
 
           <p className="mt-3">
-            Campus-GIG may provide tools for communication, project
-            management, payment facilitation, reporting, moderation, and
-            dispute handling, but users remain responsible for the commitments
-            they make to one another.
+            Campus-GIG may provide tools for communication, project management,
+            payment facilitation, reporting, moderation, and dispute handling,
+            but users remain responsible for the commitments they make to one
+            another.
           </p>
         </section>
 
@@ -214,8 +204,8 @@ function TermsPage() {
           <p className="mt-3">
             Campus-GIG does not guarantee that every payment transaction will
             succeed, and payment processing may be affected by third-party
-            providers, banking systems, technical failures, or applicable
-            legal requirements.
+            providers, banking systems, technical failures, or applicable legal
+            requirements.
           </p>
         </section>
 
@@ -234,8 +224,8 @@ function TermsPage() {
           <p className="mt-3">
             Where appropriate, Campus-GIG may review disputes between users and
             determine an appropriate action based on available information,
-            Platform records, applicable policies, and the circumstances of
-            the case.
+            Platform records, applicable policies, and the circumstances of the
+            case.
           </p>
 
           <p className="mt-3">
@@ -259,14 +249,14 @@ function TermsPage() {
           <p className="mt-3">
             You retain ownership of User Content that you own. However, by
             submitting User Content, you grant Campus-GIG a limited,
-            non-exclusive, worldwide license to host, store, reproduce,
-            process, display, and transmit that content as reasonably necessary
-            to operate, secure, moderate, and provide the Platform.
+            non-exclusive, worldwide license to host, store, reproduce, process,
+            display, and transmit that content as reasonably necessary to
+            operate, secure, moderate, and provide the Platform.
           </p>
 
           <p className="mt-3">
-            You are responsible for ensuring that you have the necessary
-            rights and permissions to submit your User Content.
+            You are responsible for ensuring that you have the necessary rights
+            and permissions to submit your User Content.
           </p>
         </section>
 
@@ -284,9 +274,9 @@ function TermsPage() {
           </p>
 
           <p className="mt-3">
-            Except as expressly permitted, you may not copy, reproduce,
-            modify, distribute, sell, reverse engineer, scrape, or create
-            derivative works from Campus-GIG's proprietary Platform materials.
+            Except as expressly permitted, you may not copy, reproduce, modify,
+            distribute, sell, reverse engineer, scrape, or create derivative
+            works from Campus-GIG's proprietary Platform materials.
           </p>
 
           <h3 className="font-semibold text-ink mt-5 mb-2">
@@ -297,14 +287,14 @@ function TermsPage() {
             Ownership or licensing of work delivered by a gigger to a client
             depends on the agreement between the parties and any applicable
             project terms. Unless otherwise agreed, users should clearly
-            establish ownership, licensing, usage rights, and third-party
-            asset restrictions before beginning a project.
+            establish ownership, licensing, usage rights, and third-party asset
+            restrictions before beginning a project.
           </p>
 
           <p className="mt-3">
             Payment for a project does not automatically transfer intellectual
-            property rights unless such transfer is agreed or otherwise
-            required under applicable law.
+            property rights unless such transfer is agreed or otherwise required
+            under applicable law.
           </p>
         </section>
 
@@ -354,10 +344,10 @@ function TermsPage() {
           </p>
 
           <p className="mt-3">
-            Campus-GIG may process communications where reasonably necessary
-            for security, moderation, abuse prevention, technical support,
-            dispute resolution, or legal compliance, subject to the Privacy
-            Policy and applicable law.
+            Campus-GIG may process communications where reasonably necessary for
+            security, moderation, abuse prevention, technical support, dispute
+            resolution, or legal compliance, subject to the Privacy Policy and
+            applicable law.
           </p>
         </section>
 
@@ -381,10 +371,16 @@ function TermsPage() {
             <li>Manipulate reviews, ratings, or Platform activity</li>
             <li>Infringe intellectual-property or other legal rights</li>
             <li>Upload unlawful or harmful content</li>
-            <li>Use the Platform for academic cheating or dishonest academic work</li>
-            <li>Attempt to bypass applicable Platform fees or payment controls</li>
+            <li>
+              Use the Platform for academic cheating or dishonest academic work
+            </li>
+            <li>
+              Attempt to bypass applicable Platform fees or payment controls
+            </li>
             <li>Interfere with the operation or security of the Platform</li>
-            <li>Use the Platform to facilitate prohibited or illegal services</li>
+            <li>
+              Use the Platform to facilitate prohibited or illegal services
+            </li>
           </ul>
         </section>
 
@@ -396,8 +392,8 @@ function TermsPage() {
 
           <p>
             Campus-GIG may provide tools for users to report accounts, gigs,
-            messages, reviews, projects, or other content that may violate
-            these Terms or applicable law.
+            messages, reviews, projects, or other content that may violate these
+            Terms or applicable law.
           </p>
 
           <p className="mt-3">
@@ -464,9 +460,6 @@ function TermsPage() {
           </p>
         </section>
 
-       
-
-
         {/* 17. Indemnification */}
         <section>
           <h2 className="text-xl font-semibold text-ink mb-3">
@@ -489,9 +482,6 @@ function TermsPage() {
           </ul>
         </section>
 
-    
-
-
         {/* 18. Contact */}
         <section>
           <h2 className="text-xl font-semibold text-ink mb-3">
@@ -500,8 +490,8 @@ function TermsPage() {
 
           <p>
             If you have questions regarding these Terms, Platform rules,
-            transactions, or legal matters, you can contact Campus-GIG using
-            the information below.
+            transactions, or legal matters, you can contact Campus-GIG using the
+            information below.
           </p>
 
           <div className="mt-4 rounded-xl border border-gray-200 bg-white p-4">
@@ -510,20 +500,24 @@ function TermsPage() {
             </p>
 
             <p className="mt-1">
-              General Support: <a href="mailto:campus-gig@gmail.com" className="text-red-500 hover:underline">campus-gig@gmail.com</a>
+              General Support:{" "}
+              <a
+                href="mailto:campus-gig@gmail.com"
+                className="text-red-500 hover:underline"
+              >
+                campus-gig@gmail.com
+              </a>
             </p>
 
-           
-
             <p className="mt-1">
-              Legal Entity: [Your Legal Entity Name]
+              Legal Entity: <a className="text-red-500">[Campus-Gig]</a>
             </p>
           </div>
         </section>
 
         <p className="pt-4 text-xs text-faint">
-          These Terms are provided as a product/legal-policy draft and should
-          be reviewed by qualified legal counsel before production use.
+          These Terms are provided as a product/legal-policy draft and should be
+          reviewed by qualified legal counsel before production use.
         </p>
       </div>
     </div>
