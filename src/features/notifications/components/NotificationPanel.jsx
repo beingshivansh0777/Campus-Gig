@@ -116,18 +116,21 @@ function NotificationPanel({
   onClose,
   onMarkAsRead,
 }) {
+  // NOTE: No "absolute"/"right-0"/positioning classes here on purpose.
+  // NotificationBell.jsx's wrapper div is the ONLY thing that positions
+  // this panel (fixed/absolute + left/right). Putting positioning here
+  // too caused a conflict: this panel would collapse its parent to 0
+  // width and then anchor itself off-screen to the left. Keep this
+  // component positioning-agnostic.
   return (
     <div
       className="
-        absolute
-        right-0
-        mt-2
         w-80
         bg-surface
         border
         border-border
         rounded-lg
-        shadow-sm
+        shadow-lg
         max-h-96
         overflow-y-auto
       "
