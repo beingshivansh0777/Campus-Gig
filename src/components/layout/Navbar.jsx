@@ -151,7 +151,7 @@ function Navbar() {
             left-5
             top-1/2
             -translate-y-1/2
-            z-[100]
+            z-100
             flex-col
             items-center
             gap-2
@@ -282,7 +282,7 @@ function Navbar() {
           <div
             className="
               relative
-              z-[110]
+              z-110
               flex
               h-11
               w-11
@@ -333,7 +333,7 @@ function Navbar() {
               User Avatar
           ---------------------------------------- */}
           <div
-            className="relative z-[110]"
+            className="relative z-110"
             ref={menuRef}
           >
             <button
@@ -364,15 +364,12 @@ function Navbar() {
               />
             </button>
 
-            {/* ----------------------------------------
-                User Dropdown
-            ---------------------------------------- */}
             <div
               className={`
                 absolute
                 left-14
                 bottom-0
-                z-[9999]
+                z-9999
                 w-52
                 origin-bottom-left
                 rounded-xl

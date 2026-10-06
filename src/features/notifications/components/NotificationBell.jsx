@@ -69,7 +69,7 @@ function NotificationBell({ placement = "default" }) {
       {isOpen && (
         <div
           className={`
-            z-[9999]
+            z-9999
             ${
               isDock
                 ? "fixed left-24 top-1/2 -translate-y-1/2"

@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { Mail, Phone, Calendar, User } from "lucide-react";
 import { signupSchema } from "../../../lib/validators/authSchemas";
@@ -57,13 +57,22 @@ function SignupSuccess() {
 
 function SignupForm() {
   const signup = useSignup();
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [showTermsError, setShowTermsError] = useState(false);
+
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm({ resolver: zodResolver(signupSchema), mode: "onBlur" });
 
-  const onSubmit = (data) => signup.mutate(data);
+  const onSubmit = (data) => {
+    if (!agreedToTerms) {
+      setShowTermsError(true);
+      return;
+    }
+    signup.mutate(data);
+  };
 
   if (signup.isSuccess) {
     return <SignupSuccess />;
@@ -197,9 +206,50 @@ function SignupForm() {
         />
       </div>
 
+      {/* Terms of Service / Privacy Policy consent */}
+      <div>
+        <label className="flex items-start gap-2.5 cursor-pointer select-none">
+          <input
+            type="checkbox"
+            checked={agreedToTerms}
+            onChange={(e) => {
+              setAgreedToTerms(e.target.checked);
+              if (e.target.checked) setShowTermsError(false);
+            }}
+            className="mt-0.5 h-4 w-4 shrink-0 rounded border-border text-primary focus:ring-2 focus:ring-primary/30 accent-primary"
+          />
+          <span className="text-xs font-body text-muted leading-relaxed">
+            Yes, I understand and agree to Campus-Gig&apos;s{" "}
+            <Link
+              to="/termsof-service"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary font-semibold hover:underline"
+            >
+              Terms of Service
+            </Link>
+            , including the{" "}
+            <Link
+              to="/privacy-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary font-semibold hover:underline"
+            >
+              Privacy Policy
+            </Link>
+            .
+          </span>
+        </label>
+        {showTermsError && (
+          <p className="text-error text-xs mt-1.5">
+            Please agree to the Terms of Service and Privacy Policy to continue.
+          </p>
+        )}
+      </div>
+
       <button
         type="submit"
-        disabled={signup.isPending}
+        disabled={signup.isPending || !agreedToTerms}
         className="w-full bg-primary text-white font-body font-semibold text-sm py-2.5 rounded-lg hover:bg-primary-hover active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed transition"
       >
         {signup.isPending ? "Creating account..." : "Sign Up"}

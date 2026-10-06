@@ -135,7 +135,7 @@ function Footer() {
 
                 <li>
                   <Link
-                    to="/terms"
+                    to="/termsof-service"
                     className="text-sm font-body text-muted hover:text-primary transition"
                   >
                     Terms of Service
@@ -144,7 +144,7 @@ function Footer() {
 
                 <li>
                   <Link
-                    to="/privacy"
+                    to="/privacy-policy"
                     className="text-sm font-body text-muted hover:text-primary transition"
                   >
                     Privacy Policy

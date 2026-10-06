@@ -63,9 +63,9 @@ function AppRoutes() {
 
         <Route path="/how-it-works" element={<HowItWorksPage />} />
 
-        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/termsof-service" element={<TermsPage />} />
 
-        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/privacy-policy" element={<PrivacyPage />} />
 
         {/* ==================== PROTECTED USER ROUTES ==================== */}
         <Route element={<ProtectedRoute />}>
