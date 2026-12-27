@@ -341,40 +341,6 @@ The application uses Recharts to visualize dashboard information.
 
 Dashboard components provide statistical and graphical representations of relevant platform data.
 
----
-
-## 📸 Application Screenshots
-
-Screenshots of the actual Campus-GIG application will be added here.
-
-| Module | Screenshot |
-|---|---|
-| Landing Page | Coming Soon |
-| Client Dashboard | Coming Soon |
-| Freelancer Dashboard | Coming Soon |
-| Project Management | Coming Soon |
-| Proposal Management | Coming Soon |
-| Contract Management | Coming Soon |
-| Real-Time Chat | Coming Soon |
-| Admin Dashboard | Coming Soon |
-
----
-
-## 🚀 Future Enhancements
-
-Potential improvements include:
-
-- Advanced project recommendation mechanisms.
-- Enhanced analytics and reporting.
-- Additional collaboration capabilities.
-- Further performance optimization.
-- Improved accessibility and user experience.
-
----
-
-## 🎯 Project Objective
-
-The primary objective of Campus-GIG is to create a digital freelancing ecosystem where students and professionals can showcase their skills, discover opportunities, collaborate with clients, and gain practical experience through real-world projects.
 
 ---
 
@@ -391,14 +357,4 @@ The primary objective of Campus-GIG is to create a digital freelancing ecosystem
 
 ---
 
-## 📄 License
 
-Add the applicable license information before distributing the repository.
-
----
-
-<p align="center">
-  <b>Campus-GIG</b>
-  <br/>
-  Connecting Talent With Opportunities. 🚀
-</p>
