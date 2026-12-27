@@ -15,8 +15,8 @@ function MyContractsPage() {
     setPage(1);
   }, [statusFilter]);
 
-  const contracts = data?.content ?? [];
-  const totalPages = data?.totalPages ?? 1;
+ const contracts = Array.isArray(data) ? data : data?.content ?? [];
+const totalPages = Array.isArray(data) ? 1 : data?.totalPages ?? 1;
 
   const goToPage = (p) => setPage(Math.min(Math.max(p, 1), totalPages));
 
