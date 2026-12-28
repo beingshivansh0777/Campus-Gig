@@ -24,9 +24,16 @@ export const useClientDashboard = () => {
     contractsLoading ||
     proposalsLoading;
 
-  const openJobs = openJobsPage?.content ?? [];
-  const closedJobs = closedJobsPage?.content ?? [];
-  const contracts = contractsPage?.content ?? [];
+  const openJobs = Array.isArray(openJobsPage)
+    ? openJobsPage
+    : (openJobsPage?.content ?? []);
+
+  const closedJobs = Array.isArray(closedJobsPage)
+    ? closedJobsPage
+    : (closedJobsPage?.content ?? []);
+  const contracts = Array.isArray(contractsPage)
+    ? contractsPage
+    : (contractsPage?.content ?? []);
 
   const stats = useMemo(() => {
     const activeContracts = contracts.filter((c) => c.status === "ACTIVE");
@@ -38,7 +45,7 @@ export const useClientDashboard = () => {
 
     return {
       activeJobsCount: openJobs.length,
-      closedJobsCount: closedJobsPage?.totalElements ?? closedJobs.length,
+      closedJobsCount: closedJobs.length,
       activeContractsCount: activeContracts.length,
       completedContractsCount: completedContracts.length,
       totalSpent,

@@ -10,7 +10,9 @@ export const useGigDashboard = () => {
   const { data: shortlistedProposals, isLoading: shortlistedLoading } =
     useMyProposals("SHORTLISTED");
   const { data: profile, isLoading: profileLoading } = useProfile();
-  const contracts = contractsPage?.content ?? [];
+  const contracts = Array.isArray(contractsPage)
+    ? contractsPage
+    : (contractsPage?.content ?? []);
   const isLoading =
     contractsLoading || appliedLoading || shortlistedLoading || profileLoading;
 

@@ -10,10 +10,10 @@ export const useMyJobs = (status = "OPEN", page = 1) => {
       jobsApi
         .myJobs({
           status,
-          pageNumber: page,
-          pageSize: PAGE_SIZE,
+          page,
+          size: PAGE_SIZE,
           direction: "DESC",
-          byField: "publishAt",
+          field: "publishAt",
         })
         .then((res) => res.data),
     placeholderData: keepPreviousData,
