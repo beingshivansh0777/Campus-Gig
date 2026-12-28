@@ -38,3 +38,14 @@ export const bookmarksApi = {
 export const proposalsApi = {
   apply: (payload) => axiosInstance.post(ENDPOINTS.gig.proposal, payload),
 };
+
+export const skillsApi = {
+  list: (params = {}) =>
+    axiosInstance.get(ENDPOINTS.skills.list, { params }),
+
+  search: (params = {}) =>
+    axiosInstance.get(ENDPOINTS.skills.search, { params }),
+
+  getById: (id) =>
+    axiosInstance.get(ENDPOINTS.skills.byId(id)),
+};

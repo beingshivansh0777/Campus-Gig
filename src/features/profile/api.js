@@ -16,13 +16,21 @@ export const profileApi = {
     }),
 };
 
+
 export const skillsApi = {
-  search: (keyword) =>
+  search: (params = {}) =>
     axiosInstance.get(ENDPOINTS.skills.search, {
-      params: { keyword, pageSize: 20 },
+      params: {
+        pageNumber: 1,
+        pageSize: 20,
+        sortBy: 'skill',
+        sortDirection: 'ASC',
+        ...params,
+      },
     }),
+
   create: (skillName) =>
     axiosInstance.post(ENDPOINTS.skills.add, null, {
       params: { skill: skillName },
     }),
-}
+};
