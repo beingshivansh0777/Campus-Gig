@@ -47,11 +47,20 @@ const ensureClient = () => {
   if (stompClient) return stompClient;
 
   const wsBaseUrl = import.meta.env.VITE_API_BASE_URL.replace("/api", "");
-  const token = useAuthStore.getState().token;
 
   stompClient = new Client({
-    webSocketFactory: () =>
-      new SockJS(`${wsBaseUrl}/ws?token=${encodeURIComponent(token)}`),
+    webSocketFactory: () => {
+      // Always get the latest access token
+      const token = useAuthStore.getState().token;
+
+      if (!token) {
+        throw new Error("Access token not available");
+      }
+
+      return new SockJS(
+        `${wsBaseUrl}/ws?token=${encodeURIComponent(token)}`
+      );
+    },
 
     reconnectDelay: 5000,
   });

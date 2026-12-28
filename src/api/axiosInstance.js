@@ -9,8 +9,12 @@ const axiosInstance = axios.create({
 axiosInstance.interceptors.request.use((config) => {
   const token = useAuthStore.getState().token;
 
-  if (token) {
+  const isLoginRequest = config.url?.includes("/auth/login");
+
+  if (token && !isLoginRequest) {
     config.headers.Authorization = `Bearer ${token}`;
+  } else {
+    delete config.headers.Authorization;
   }
 
   return config;

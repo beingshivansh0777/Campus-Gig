@@ -1,8 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from "framer-motion";
 
 import {
   ArrowRight,
@@ -16,90 +16,96 @@ import {
   ListChecks,
   Handshake,
   PartyPopper,
-} from 'lucide-react';
+} from "lucide-react";
 
-import { useAuthStore } from '../features/auth/authStore';
+import { useAuthStore } from "../features/auth/authStore";
 
-const rotatingWords = ['developers.', 'designers.', 'writers.', 'editors.', 'creators.'];
+const rotatingWords = [
+  "developers.",
+  "designers.",
+  "writers.",
+  "editors.",
+  "creators.",
+];
 
 const previewCards = [
   {
     icon: Code2,
-    title: 'React Developer Needed',
-    budget: '₹8k – ₹15k',
-    tag: 'Web Development',
-    accent: 'from-[#7C3AED] to-[#A855F7]',
-    tint: 'bg-[#F3EEFB] text-[#7C3AED]',
+    title: "React Developer Needed",
+    budget: "₹8k – ₹15k",
+    tag: "Web Development",
+    accent: "from-[#7C3AED] to-[#A855F7]",
+    tint: "bg-[#F3EEFB] text-[#7C3AED]",
   },
   {
     icon: Palette,
-    title: 'UI/UX for Mobile App',
-    budget: '₹5k – ₹9k',
-    tag: 'Design',
-    accent: 'from-[#EC4899] to-[#F472B6]',
-    tint: 'bg-[#FCE9F3] text-[#EC4899]',
+    title: "UI/UX for Mobile App",
+    budget: "₹5k – ₹9k",
+    tag: "Design",
+    accent: "from-[#EC4899] to-[#F472B6]",
+    tint: "bg-[#FCE9F3] text-[#EC4899]",
   },
   {
     icon: PenTool,
-    title: 'Content for Startup Blog',
-    budget: '₹2k – ₹4k',
-    tag: 'Writing',
-    accent: 'from-[#F59E0B] to-[#FBBF24]',
-    tint: 'bg-[#FEF3E0] text-[#B45309]',
+    title: "Content for Startup Blog",
+    budget: "₹2k – ₹4k",
+    tag: "Writing",
+    accent: "from-[#F59E0B] to-[#FBBF24]",
+    tint: "bg-[#FEF3E0] text-[#B45309]",
   },
   {
     icon: Video,
-    title: 'Edit YouTube Series',
-    budget: '₹3k – ₹6k',
-    tag: 'Video Editing',
-    accent: 'from-[#14B8A6] to-[#2DD4BF]',
-    tint: 'bg-[#E6FBF8] text-[#0F766E]',
+    title: "Edit YouTube Series",
+    budget: "₹3k – ₹6k",
+    tag: "Video Editing",
+    accent: "from-[#14B8A6] to-[#2DD4BF]",
+    tint: "bg-[#E6FBF8] text-[#0F766E]",
   },
 ];
 
 const stats = [
   {
-    label: 'Peer-to-peer',
-    caption: 'campus-only network',
-    accent: 'from-[#7C3AED] to-[#A855F7]',
+    label: "Peer-to-peer",
+    caption: "campus-only network",
+    accent: "from-[#7C3AED] to-[#A855F7]",
   },
   {
-    label: 'Verified',
-    caption: ' profiles',
-    accent: 'from-[#EC4899] to-[#F472B6]',
+    label: "Verified",
+    caption: " profiles",
+    accent: "from-[#EC4899] to-[#F472B6]",
   },
   {
-    label: 'Zero',
-    caption: 'platform noise',
-    accent: 'from-[#14B8A6] to-[#2DD4BF]',
+    label: "Zero",
+    caption: "platform noise",
+    accent: "from-[#14B8A6] to-[#2DD4BF]",
   },
 ];
 
 const howItWorks = [
   {
     icon: FileEdit,
-    title: 'Post Project',
-    desc: 'Describe what you need and set a budget.',
+    title: "Post Project",
+    desc: "Describe what you need and set a budget.",
   },
   {
     icon: Inbox,
-    title: 'Receive Proposals',
-    desc: 'Students on your campus send you bids.',
+    title: "Receive Proposals",
+    desc: "Students on your campus send you bids.",
   },
   {
     icon: ListChecks,
-    title: 'Compare Talent',
-    desc: 'Review profiles, skills, and past work.',
+    title: "Compare Talent",
+    desc: "Review profiles, skills, and past work.",
   },
   {
     icon: Handshake,
-    title: 'Hire',
-    desc: 'Pick your favorite and lock it in.',
+    title: "Hire",
+    desc: "Pick your favorite and lock it in.",
   },
   {
     icon: PartyPopper,
-    title: 'Get It Done',
-    desc: 'Work gets delivered, right on campus.',
+    title: "Get It Done",
+    desc: "Work gets delivered, right on campus.",
   },
 ];
 
@@ -132,10 +138,10 @@ function HomePage() {
   // CLIENT users go to My Jobs.
   const getRoleBasedRoute = () => {
     if (!token) {
-      return '/signup';
+      return "/signup";
     }
 
-    return isGig ? '/jobs' : '/jobs/my-jobs';
+    return isGig ? "/jobs" : "/jobs/my-jobs";
   };
 
   return (
@@ -145,10 +151,9 @@ function HomePage() {
         className="absolute inset-0 -z-10 opacity-[0.5]"
         style={{
           backgroundImage:
-            'radial-gradient(circle, #E4D9F7 1px, transparent 1px)',
-          backgroundSize: '24px 24px',
-          maskImage:
-            'linear-gradient(to bottom, black, transparent 80%)',
+            "radial-gradient(circle, #E4D9F7 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
+          maskImage: "linear-gradient(to bottom, black, transparent 80%)",
         }}
       />
 
@@ -169,7 +174,6 @@ function HomePage() {
 
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-ink leading-[1.1] sm:leading-[1.05] tracking-tight mb-5 wrap-break-word">
             <span className="block">Find campus</span>
-
             <span className="block relative h-[1.1em] sm:h-[1.05em] overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.span
@@ -177,14 +181,13 @@ function HomePage() {
                   initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -24 }}
-                  transition={{ duration: 0.35, ease: 'easeOut' }}
+                  transition={{ duration: 0.35, ease: "easeOut" }}
                   className="absolute inset-0 bg-linear-to-r from-primary to-accent-pink bg-clip-text text-transparent"
                 >
                   {rotatingWords[wordIndex]}
                 </motion.span>
               </AnimatePresence>
             </span>
-
             Get work done.
           </h1>
 
@@ -195,11 +198,13 @@ function HomePage() {
 
           <div className="flex flex-wrap items-center gap-3">
             <Link
-              to={token ? '/jobs/create' : '/signup'}
+              to={!token ? "/signup" : isGig ? "/jobs" : "/jobs/create"}
               className="group flex items-center gap-2 text-white font-body font-semibold text-sm px-5 sm:px-6 py-3 rounded-lg bg-linear-to-r from-primary to-accent-pink hover:shadow-lg hover:shadow-accent-pink hover:scale-[1.03] active:scale-[0.98] transition-all"
             >
               <Briefcase size={16} />
-              Post a Project
+
+              {!token ? "Get Started" : isGig ? "Find Work" : "Post a Project"}
+
               <ArrowRight
                 size={16}
                 className="group-hover:translate-x-0.5 transition-transform"
@@ -257,9 +262,7 @@ function HomePage() {
                         {card.budget}
                       </span>
 
-                      <span className="text-xs font-body text-faint">
-                        ·
-                      </span>
+                      <span className="text-xs font-body text-faint">·</span>
 
                       <span
                         className={`text-xs font-body font-medium bg-linear-to-r ${card.accent} bg-clip-text text-transparent`}
@@ -285,7 +288,7 @@ function HomePage() {
                 exit={{ opacity: 0, x: -40 }}
                 transition={{
                   duration: 0.4,
-                  ease: 'easeOut',
+                  ease: "easeOut",
                 }}
                 className="absolute inset-0"
               >
@@ -297,8 +300,7 @@ function HomePage() {
                     className={`w-11 h-11 rounded-lg flex items-center justify-center shrink-0 ${previewCards[mobileCardIndex].tint}`}
                   >
                     {(() => {
-                      const Icon =
-                        previewCards[mobileCardIndex].icon;
+                      const Icon = previewCards[mobileCardIndex].icon;
 
                       return <Icon size={18} />;
                     })()}
@@ -314,9 +316,7 @@ function HomePage() {
                         {previewCards[mobileCardIndex].budget}
                       </span>
 
-                      <span className="text-xs font-body text-faint">
-                        ·
-                      </span>
+                      <span className="text-xs font-body text-faint">·</span>
 
                       <span
                         className={`text-xs font-body font-medium bg-linear-to-r ${previewCards[mobileCardIndex].accent} bg-clip-text text-transparent`}
@@ -336,9 +336,7 @@ function HomePage() {
               <span
                 key={card.title}
                 className={`h-1.5 rounded-full transition-all ${
-                  i === mobileCardIndex
-                    ? 'w-4 bg-primary'
-                    : 'w-1.5 bg-border'
+                  i === mobileCardIndex ? "w-4 bg-primary" : "w-1.5 bg-border"
                 }`}
               />
             ))}
@@ -351,7 +349,7 @@ function HomePage() {
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
+          viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5 }}
           className="text-center mb-10 sm:mb-14"
         >
@@ -373,7 +371,7 @@ function HomePage() {
               key={step.title}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
+              viewport={{ once: true, margin: "-80px" }}
               transition={{
                 duration: 0.4,
                 delay: i * 0.08,
