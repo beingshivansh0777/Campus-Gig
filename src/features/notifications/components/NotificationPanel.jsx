@@ -25,15 +25,27 @@ function NotificationItem({
       ? routeFn(notification.referenceId)
       : null;
 
-  const handleClick = () => {
-    // Mark notification as read only if it is unread
-    if (!notification.isRead) {
-      onMarkAsRead(notification.id);
-    }
+ const handleClick = () => {
+  if (!notification.isRead) {
+    onMarkAsRead(notification.id);
+  }
 
-    // Close notification panel
-    onClose();
-  };
+  // Open chat when a New Message notification is clicked
+  if (
+    notification.type === "NEW_MESSAGE" &&
+    notification.referenceId
+  ) {
+    window.dispatchEvent(
+      new CustomEvent("campus-gig:open-chat", {
+        detail: {
+          conversationId: notification.referenceId,
+        },
+      })
+    );
+  }
+
+  onClose();
+};
 
   const content = (
     <div

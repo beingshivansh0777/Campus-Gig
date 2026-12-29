@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState ,useEffect} from "react";
 
 import { MessageCircle, X } from "lucide-react";
 
@@ -21,6 +21,29 @@ function FloatingChatWidget({
 }) {
 
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+  const handleOpenChat = (event) => {
+    if (
+      String(event.detail?.conversationId) ===
+      String(conversationId)
+    ) {
+      setOpen(true);
+    }
+  };
+
+  window.addEventListener(
+    "campus-gig:open-chat",
+    handleOpenChat
+  );
+
+  return () => {
+    window.removeEventListener(
+      "campus-gig:open-chat",
+      handleOpenChat
+    );
+  };
+}, [conversationId]);
 
   const { data: history } = useConversationMessages(conversationId);
 

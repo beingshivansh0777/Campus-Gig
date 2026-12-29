@@ -4,6 +4,14 @@ import { useAuthStore } from "../features/auth/authStore";
 
 let stompClient = null;
 
+let activeConversationId = null;
+
+export const setActiveConversationId = (id) => {
+  activeConversationId = id;
+};
+
+export const getActiveConversationId = () => activeConversationId;
+
 const topicRegistry = new Map(); // conversationId -> { subscription, listeners }
 const typingRegistry = new Map();
 const readRegistry = new Map();

@@ -1,7 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { notificationsApi } from "../api";
-import { subscribeToNotifications } from "../../../lib/socket";
+import {
+  subscribeToNotifications,
+  getActiveConversationId,
+} from "../../../lib/socket";
 import { useAuthStore } from "../../auth/authStore";
 
 export const useNotifications = () => {
@@ -183,23 +186,47 @@ export const useNotifications = () => {
     }
 
     const unsubscribe = subscribeToNotifications((newNotification) => {
-      /*
-       * Prevent duplicate notification
-       */
+      // Prevent duplicate notification
       if (seenIds.current.has(newNotification.id)) {
         return;
       }
 
       seenIds.current.add(newNotification.id);
 
-      /*
-       * Add new notification at the top
-       */
+      // Suppress notification for the currently open conversation
+      if (
+        newNotification.type === "NEW_MESSAGE" &&
+        String(newNotification.referenceId) ===
+          String(getActiveConversationId())
+      ) {
+        notificationsApi
+          .markAsRead(newNotification.id)
+          .then(() => {
+            queryClient.invalidateQueries({
+              queryKey: ["notifications"],
+            });
+
+            queryClient.invalidateQueries({
+              queryKey: ["notifications", "unread-count"],
+            });
+          })
+          .catch((error) => {
+            console.error("Failed to mark notification as read:", error);
+
+            // Fallback: show notification if marking it read fails
+            setLiveNotifications((prev) => [newNotification, ...prev]);
+
+            queryClient.invalidateQueries({
+              queryKey: ["notifications", "unread-count"],
+            });
+          });
+
+        return;
+      }
+
+      // Normal notifications
       setLiveNotifications((prev) => [newNotification, ...prev]);
 
-      /*
-       * Refresh unread count
-       */
       queryClient.invalidateQueries({
         queryKey: ["notifications", "unread-count"],
       });

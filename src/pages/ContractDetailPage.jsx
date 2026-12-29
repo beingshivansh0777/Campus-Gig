@@ -89,27 +89,30 @@ function ContractDetailPage() {
         </span>
       </div>
 
-      {/* Leave a Review */}
-      {contract.status === "COMPLETE" &&
-        !reviewLoading &&
-        (myReview ? (
-          <button
-            onClick={() => setShowReviewModal(true)}
-            className="flex items-center gap-2 mb-6 group"
-          >
-            <StarRating value={myReview.rating} readOnly size={20} />
-            <span className="text-sm font-body text-muted group-hover:text-primary transition">
-              {myReview.rating}/5 · Edit
-            </span>
-          </button>
-        ) : (
-          <button
-            onClick={() => setShowReviewModal(true)}
-            className="text-sm font-body font-semibold text-primary border border-primary/30 px-4 py-2 rounded-lg hover:bg-primary/5 transition mb-6"
-          >
-            Leave a Review
-          </button>
-        ))}
+      {/* Review Section */}
+      {contract.status === "COMPLETE" && !reviewLoading && (
+        <div className="mb-6">
+          {myReview ? (
+            <div className="flex items-center gap-2">
+              <StarRating value={myReview.rating} readOnly size={20} />
+
+              <button
+                onClick={() => setShowReviewModal(true)}
+                className="text-sm font-body text-muted hover:text-primary transition"
+              >
+                {myReview.rating}/5 · Edit
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={() => setShowReviewModal(true)}
+              className="text-sm font-body font-semibold text-primary border border-primary/30 px-4 py-2 rounded-lg hover:bg-primary/5 transition"
+            >
+              Leave a Review
+            </button>
+          )}
+        </div>
+      )}
 
       <p className="text-sm font-body text-muted mb-6">
         {isGig ? "Client" : "Freelancer"}: {otherPartyLabel}
