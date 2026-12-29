@@ -211,12 +211,6 @@ function HomePage() {
               />
             </Link>
 
-            <Link
-              to={getRoleBasedRoute()}
-              className="bg-white text-ink font-body font-semibold text-sm px-5 sm:px-6 py-3 rounded-lg border border-border hover:border-primary/40 hover:text-primary transition-colors"
-            >
-              Browse Talent
-            </Link>
           </div>
         </motion.div>
 
