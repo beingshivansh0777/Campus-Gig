@@ -23,14 +23,10 @@ export const useJobSearch = (filters = {}) => {
   };
 
   const filterBody = {
-    ...(minBudget !== "" &&
-    minBudget !== undefined &&
-    minBudget !== null
+    ...(minBudget !== "" && minBudget !== undefined && minBudget !== null
       ? { minBudget: Number(minBudget) }
       : {}),
-    ...(maxBudget !== "" &&
-    maxBudget !== undefined &&
-    maxBudget !== null
+    ...(maxBudget !== "" && maxBudget !== undefined && maxBudget !== null
       ? { maxBudget: Number(maxBudget) }
       : {}),
     ...(minDeadline ? { minDeadline } : {}),
@@ -43,24 +39,28 @@ export const useJobSearch = (filters = {}) => {
     queryKey: ["jobSearch", queryParams, filterBody],
 
     queryFn: async () => {
-      const response = await jobsApi.list(queryParams, filterBody);
-
-      // Support a plain array or a common wrapped response.
+      const response = await jobsApi.list(queryParams);
       const data = response.data;
 
-      if (Array.isArray(data)) {
-        return data;
-      }
+      const allJobs = Array.isArray(data)
+        ? data
+        : Array.isArray(data?.content)
+          ? data.content
+          : Array.isArray(data?.data)
+            ? data.data
+            : [];
 
-      if (Array.isArray(data?.content)) {
-        return data.content;
-      }
+      return allJobs.filter((job) => {
+        const categoryMatch =
+          !jobCategory ||
+          job.category?.toUpperCase() === jobCategory.toUpperCase();
 
-      if (Array.isArray(data?.data)) {
-        return data.data;
-      }
+        const experienceMatch =
+          !experienceLevel ||
+          job.experience?.toUpperCase() === experienceLevel.toUpperCase();
 
-      return [];
+        return categoryMatch && experienceMatch;
+      });
     },
 
     placeholderData: (previousData) => previousData,
