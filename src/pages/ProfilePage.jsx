@@ -12,12 +12,19 @@ import ResetPasswordForm from "../features/auth/components/ResetPasswordForm";
 
 function ProfilePage() {
   const isGig = useAuthStore((state) => state.isGig);
+  const user = useAuthStore((state) => state.user);
+  const isClient = user?.roles?.includes("CLIENT") ?? false;
   const [tab, setTab] = useState("view");
   const { data: reviews, isLoading: reviewsLoading } = useReviews();
   const { data: reports, isLoading: reportsLoading } = useMyReports();
-  const tabs = isGig
-    ? ["view", "edit", "gig-profile", "reviews", "reports", "reset-password"]
-    : ["view", "edit", "become-gig", "reviews", "reports", "reset-password"];
+  const tabs = [
+    "view",
+    "edit",
+    ...(isGig ? ["gig-profile"] : !isClient ? ["become-gig"] : []),
+    "reviews",
+    "reports",
+    "reset-password",
+  ];
   const tabLabels = {
     view: "Overview",
     edit: "Edit Details",
@@ -60,7 +67,7 @@ function ProfilePage() {
             </div>
           )}
 
-          {tab === "become-gig" && !isGig && (
+          {tab === "become-gig" && !isGig && !isClient && (
             <div className="bg-surface border border-border rounded-xl p-6">
               <BecomeGigForm />
             </div>
