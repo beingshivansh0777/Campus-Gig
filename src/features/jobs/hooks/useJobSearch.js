@@ -1,3 +1,4 @@
+
 import { useQuery } from "@tanstack/react-query";
 import { jobsApi } from "../api";
 
@@ -11,6 +12,7 @@ export const useJobSearch = (filters = {}) => {
     maxDeadline,
     jobCategory,
     experienceLevel,
+    categoryGroup,
     search,
   } = filters;
 
@@ -19,7 +21,9 @@ export const useJobSearch = (filters = {}) => {
     pageSize: 20,
     byField: sortField || "budget",
     direction: sortDirection || "DESC",
+
     ...(search?.trim() ? { search: search.trim() } : {}),
+    ...(categoryGroup ? { categoryGroup } : {}),
   };
 
   const filterBody = {

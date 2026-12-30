@@ -27,6 +27,7 @@ import ReceivedProposalsPage from "../pages/ReceivedProposalsPage";
 import MyContractsPage from "../pages/MyContractsPage";
 import ContractDetailPage from "../pages/ContractDetailPage";
 import GigProfileViewPage from "../pages/GigProfileViewPage";
+import CategoryDetailsPage from "../pages/CategoryDetailsPage";
 
 import AboutPage from "../pages/AboutPage";
 import ContactPage from "../pages/ContactPage";
@@ -54,6 +55,8 @@ function AppRoutes() {
       <Route element={<AppLayout />}>
         {/* Public Pages */}
         <Route path="/" element={<HomePage />} />
+
+        <Route path="/categories/:slug" element={<CategoryDetailsPage />} />
 
         <Route path="/about" element={<AboutPage />} />
 
